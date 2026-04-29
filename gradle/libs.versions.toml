@@ -38,6 +38,8 @@ compose-components-resources = { module = "org.jetbrains.compose.components:comp
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
 datadog-rum = { module = "com.datadoghq:dd-sdk-android-rum", version.ref = "datadog" }
 datadog-compose = { module = "com.datadoghq:dd-sdk-android-compose", version.ref = "datadog" }
+datadog-sessionReplay = { module = "com.datadoghq:dd-sdk-android-session-replay", version.ref = "datadog" }
+datadog-sessionReplay-compose = { module = "com.datadoghq:dd-sdk-android-session-replay-compose", version.ref = "datadog" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

@@ -9,6 +9,10 @@ import com.datadog.android.core.configuration.Configuration
 import com.datadog.android.privacy.TrackingConsent
 import com.datadog.android.rum.Rum
 import com.datadog.android.rum.RumConfiguration
+import com.datadog.android.sessionreplay.SessionReplay
+import com.datadog.android.sessionreplay.SessionReplayConfiguration
+import com.datadog.android.sessionreplay.TextAndInputPrivacy
+import com.datadog.android.sessionreplay.compose.ComposeExtensionSupport
 
 class SampleApplication : Application() {
     override fun onCreate() {
@@ -49,5 +53,11 @@ class SampleApplication : Application() {
             .build()
 
         Rum.enable(rumConfiguration)
+
+        val sessionReplayConfig = SessionReplayConfiguration.Builder(100f)
+            .setTextAndInputPrivacy(TextAndInputPrivacy.MASK_SENSITIVE_INPUTS)
+            .addExtensionSupport(ComposeExtensionSupport())
+            .build()
+        SessionReplay.enable(sessionReplayConfig)
     }
 }

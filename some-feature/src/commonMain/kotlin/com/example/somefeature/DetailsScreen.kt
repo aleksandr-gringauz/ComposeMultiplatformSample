@@ -1,4 +1,4 @@
-package com.example.composemultiplatformsample.navigation
+package com.example.somefeature
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -52,10 +52,10 @@ fun DetailsScreen(onBack: () -> Unit) {
                 Text("How It Works", style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "The screens are defined in commonMain and shared between " +
-                        "platforms. The Datadog Gradle Plugin instruments " +
-                        "@Composable functions at compile time on Android, adding " +
-                        "semantic tags for automatic click and navigation tracking.",
+                    "The screens are defined in a separate KMP feature module. " +
+                        "The Datadog Gradle Plugin instruments @Composable functions " +
+                        "at compile time on Android, adding semantic tags for " +
+                        "automatic click and navigation tracking.",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }

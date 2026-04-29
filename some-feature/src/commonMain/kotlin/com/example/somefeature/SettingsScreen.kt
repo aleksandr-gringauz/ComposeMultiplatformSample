@@ -1,4 +1,4 @@
-package com.example.composemultiplatformsample.navigation
+package com.example.somefeature
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

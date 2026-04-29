@@ -43,8 +43,11 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.datadog.rum)
             implementation(libs.datadog.compose)
+            implementation(libs.datadog.sessionReplay)
+            implementation(libs.datadog.sessionReplay.compose)
         }
         commonMain.dependencies {
+            implementation(projects.someFeature)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)

@@ -1,7 +1,6 @@
-package com.example.composemultiplatformsample.navigation
+package com.example.somefeature
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,13 +21,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.composemultiplatformsample.Greeting
-import composemultiplatformsample.composeapp.generated.resources.Res
-import composemultiplatformsample.composeapp.generated.resources.compose_multiplatform
-import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun HomeScreen(
+    greeting: String,
     onNavigateToDetails: () -> Unit,
     onNavigateToSettings: () -> Unit
 ) {
@@ -41,10 +37,6 @@ fun HomeScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Image(painterResource(Res.drawable.compose_multiplatform), contentDescription = null)
-
-        Spacer(Modifier.height(16.dp))
-
         Text("Welcome", style = MaterialTheme.typography.headlineMedium)
 
         Spacer(Modifier.height(24.dp))
@@ -54,7 +46,6 @@ fun HomeScreen(
         }
 
         AnimatedVisibility(showGreeting) {
-            val greeting = remember { Greeting().greet() }
             Text(
                 text = greeting,
                 style = MaterialTheme.typography.bodyLarge,
