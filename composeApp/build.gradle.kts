@@ -17,7 +17,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.datadogGradlePlugin)
+    id("com.datadoghq.dd-sdk-android-gradle-plugin")
 }
 
 kotlin {
