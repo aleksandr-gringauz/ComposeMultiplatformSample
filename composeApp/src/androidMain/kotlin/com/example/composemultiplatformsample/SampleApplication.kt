@@ -9,7 +9,6 @@ import com.datadog.android.core.configuration.Configuration
 import com.datadog.android.privacy.TrackingConsent
 import com.datadog.android.rum.Rum
 import com.datadog.android.rum.RumConfiguration
-import com.datadog.android.rum.tracking.ActivityViewTrackingStrategy
 
 class SampleApplication : Application() {
     override fun onCreate() {
@@ -40,8 +39,10 @@ class SampleApplication : Application() {
 
         Datadog.initialize(this, configuration, TrackingConsent.GRANTED)
 
+        Datadog.setVerbosity(Log.VERBOSE)
+
         val rumConfiguration = RumConfiguration.Builder(rumApplicationId)
-            .useViewTrackingStrategy(ActivityViewTrackingStrategy(trackExtras = true))
+            .trackUserInteractions()
             .trackLongTasks(250L)
             .trackBackgroundEvents(true)
             .enableComposeActionTracking()
